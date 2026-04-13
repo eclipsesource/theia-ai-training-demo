@@ -15,6 +15,7 @@
 // *****************************************************************************
 
 import { BaseWidget, BoxLayout, codicon, DockPanel, WidgetManager } from '@theia/core/lib/browser';
+import { DockPanelRendererFactory } from '@theia/core/lib/browser/shell/application-shell';
 import { TheiaDockPanel } from '@theia/core/lib/browser/shell/theia-dock-panel';
 import { inject, injectable, postConstruct } from '@theia/core/shared/inversify';
 import { AIAgentConfigurationWidget } from './agent-configuration-widget';
@@ -37,6 +38,8 @@ export class AIConfigurationContainerWidget extends BaseWidget {
 
     @inject(TheiaDockPanel.Factory)
     protected readonly dockPanelFactory: TheiaDockPanel.Factory;
+    @inject(DockPanelRendererFactory)
+    protected readonly dockPanelRendererFactory: () => DockPanel.IRenderer;
     @inject(WidgetManager)
     protected readonly widgetManager: WidgetManager;
     @inject(AIConfigurationSelectionService)
@@ -65,8 +68,10 @@ export class AIConfigurationContainerWidget extends BaseWidget {
 
     protected async initUI(): Promise<void> {
         const layout = (this.layout = new BoxLayout({ direction: 'top-to-bottom', spacing: 0 }));
+        const renderer = this.dockPanelRendererFactory();
         this.dockpanel = this.dockPanelFactory({
             mode: 'multiple-document',
+            renderer,
             spacing: 0
         });
         BoxLayout.setStretch(this.dockpanel, 1);

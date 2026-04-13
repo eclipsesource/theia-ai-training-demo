@@ -60,5 +60,7 @@ export interface TokenUsageService {
 
     getTokenUsages(): Promise<TokenUsage[]>;
 
+    resetTokenUsages(): Promise<void>;
+
     setClient(tokenUsageClient: TokenUsageServiceClient): void;
 }

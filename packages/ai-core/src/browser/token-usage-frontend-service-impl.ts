@@ -25,10 +25,16 @@ export class TokenUsageServiceClientImpl implements TokenUsageServiceClient {
     private readonly _onTokenUsageUpdated = new Emitter<TokenUsage>();
     readonly onTokenUsageUpdated = this._onTokenUsageUpdated.event;
 
+    private readonly _onTokenUsageReset = new Emitter<void>();
+    readonly onTokenUsageReset = this._onTokenUsageReset.event;
+
     notifyTokenUsage(usage: TokenUsage): void {
         this._onTokenUsageUpdated.fire(usage);
     }
 
+    notifyTokenUsageReset(): void {
+        this._onTokenUsageReset.fire();
+    }
 }
 
 @injectable()
@@ -52,6 +58,10 @@ export class TokenUsageFrontendServiceImpl implements TokenUsageFrontendService 
                 this._onTokenUsageUpdated.fire(data);
             });
         });
+        this.tokenUsageServiceClient.onTokenUsageReset(() => {
+            this.cachedUsageData = [];
+            this._onTokenUsageUpdated.fire([]);
+        });
     }
 
     /**
@@ -66,6 +76,10 @@ export class TokenUsageFrontendServiceImpl implements TokenUsageFrontendService 
             console.error('Failed to get token usage data:', error);
             return [];
         }
+    }
+
+    async resetTokenUsages(): Promise<void> {
+        await this.tokenUsageService.resetTokenUsages();
     }
 
     /**

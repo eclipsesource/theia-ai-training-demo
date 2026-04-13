@@ -80,4 +80,9 @@ export class TokenUsageServiceImpl implements TokenUsageService {
     async getTokenUsages(): Promise<TokenUsage[]> {
         return [...this.tokenUsages];
     }
+
+    async resetTokenUsages(): Promise<void> {
+        this.tokenUsages.length = 0;
+        this.client?.notifyTokenUsageReset();
+    }
 }

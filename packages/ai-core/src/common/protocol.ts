@@ -39,7 +39,17 @@ export interface TokenUsageServiceClient {
     notifyTokenUsage(usage: TokenUsage): void;
 
     /**
+     * Notify the client that token usage data has been reset
+     */
+    notifyTokenUsageReset(): void;
+
+    /**
      * An event that is fired when token usage data is updated.
      */
     readonly onTokenUsageUpdated: Event<TokenUsage>;
+
+    /**
+     * An event that is fired when token usage data is reset.
+     */
+    readonly onTokenUsageReset: Event<void>;
 }

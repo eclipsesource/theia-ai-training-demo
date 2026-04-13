@@ -83,6 +83,7 @@ import { ChatSessionsWelcomeMessageProvider } from './chat-sessions-welcome-mess
 import { ChatSessionCardActionContribution, DefaultChatSessionCardActionContribution } from './chat-session-card-action-contribution';
 import { DefaultChatAgentRecommendationService } from './default-chat-agent-recommendation-service';
 import { AITokenUsageConfigurationWidget } from './ai-configuration/token-usage-configuration-widget';
+import { TokenUsageToolbarContribution } from './ai-configuration/token-usage-toolbar-contribution';
 import { AISkillsConfigurationWidget } from './ai-configuration/skills-configuration-widget';
 import { TaskContextSummaryVariableContribution } from './task-background-summary-variable';
 import { GitHubRepoVariableContribution } from './github-repo-variable-contribution';
@@ -307,6 +308,10 @@ export default new ContainerModule((bind, _unbind, _isBound, rebind) => {
             createWidget: () => ctx.container.get(AITokenUsageConfigurationWidget)
         }))
         .inSingletonScope();
+
+    bind(TokenUsageToolbarContribution).toSelf().inSingletonScope();
+    bind(TabBarToolbarContribution).toService(TokenUsageToolbarContribution);
+    bind(CommandContribution).toService(TokenUsageToolbarContribution);
 
     bind(TaskContextSummaryVariableContribution).toSelf().inSingletonScope();
     bind(AIVariableContribution).toService(TaskContextSummaryVariableContribution);

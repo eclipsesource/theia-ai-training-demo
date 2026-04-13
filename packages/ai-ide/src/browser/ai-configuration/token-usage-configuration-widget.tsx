@@ -17,6 +17,7 @@
 import { inject, injectable, postConstruct } from '@theia/core/shared/inversify';
 import * as React from '@theia/core/shared/react';
 import { MessageService, nls } from '@theia/core';
+import { ConfirmDialog } from '@theia/core/lib/browser';
 import { TokenUsageFrontendService, ModelTokenUsageData } from '@theia/ai-core/lib/browser/token-usage-frontend-service';
 import { formatDistanceToNow } from 'date-fns';
 import { AITableConfigurationWidget, TableColumn } from './base/ai-table-configuration-widget';
@@ -163,8 +164,36 @@ export class AITokenUsageConfigurationWidget extends AITableConfigurationWidget<
         return columns;
     }
 
+    protected async resetTokenUsages(): Promise<void> {
+        const dialog = new ConfirmDialog({
+            title: nls.localize('theia/ai/tokenUsage/resetConfirmDialog/title', 'Reset Token Usage'),
+            msg: nls.localize('theia/ai/tokenUsage/resetConfirmDialog/msg', 'Are you sure you want to reset all token usage data? This action cannot be undone.')
+        });
+        const confirmed = await dialog.open();
+        if (confirmed) {
+            try {
+                await this.tokenUsageService.resetTokenUsages();
+            } catch (error) {
+                this.messageService.error(
+                    nls.localize('theia/ai/tokenUsage/failedToResetTokenUsageData', 'Failed to reset token usage data: {0}', error)
+                );
+            }
+        }
+    }
+
     protected override renderHeader(): React.ReactNode {
-        return undefined;
+        return (
+            <div className='token-usage-controls'>
+                <button
+                    className='theia-button secondary'
+                    onClick={() => this.resetTokenUsages()}
+                    title={nls.localize('theia/ai/tokenUsage/resetTooltip', 'Reset all token usage data')}
+                >
+                    <i className='codicon codicon-clear-all'></i>
+                    {nls.localize('theia/ai/tokenUsage/reset', 'Reset')}
+                </button>
+            </div>
+        );
     }
 
     protected override renderFooter(): React.ReactNode {

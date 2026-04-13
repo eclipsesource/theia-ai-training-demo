@@ -29,7 +29,7 @@ export class TokenUsageServiceImpl implements TokenUsageService {
         this.client = client;
     }
 
-    private readonly tokenUsages: TokenUsage[] = [];
+    private tokenUsages: TokenUsage[] = [];
 
     /**
      * Records token usage for a model interaction.
@@ -79,5 +79,9 @@ export class TokenUsageServiceImpl implements TokenUsageService {
      */
     async getTokenUsages(): Promise<TokenUsage[]> {
         return [...this.tokenUsages];
+    }
+
+    async resetTokenUsages(): Promise<void> {
+        this.tokenUsages = [];
     }
 }

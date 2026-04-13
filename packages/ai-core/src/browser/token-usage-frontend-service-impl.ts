@@ -54,6 +54,12 @@ export class TokenUsageFrontendServiceImpl implements TokenUsageFrontendService 
         });
     }
 
+    async resetTokenUsages(): Promise<void> {
+        await this.tokenUsageService.resetTokenUsages();
+        this.cachedUsageData = [];
+        this._onTokenUsageUpdated.fire([]);
+    }
+
     /**
      * Gets the current token usage data for all models
      */

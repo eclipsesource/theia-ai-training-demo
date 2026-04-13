@@ -48,4 +48,9 @@ export interface TokenUsageFrontendService {
      * Gets the current token usage data for all models
      */
     getTokenUsageData(): Promise<ModelTokenUsageData[]>;
+
+    /**
+     * Resets all token usage data
+     */
+    resetTokenUsages(): Promise<void>;
 }

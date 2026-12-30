@@ -19,24 +19,6 @@ backend module (which usually already exists in existing packages)
 
 Widgets are views that are visible in the workbench of a Theia-based application.
 
-#### Commands
-
-Commands in Theia are actions that can be executed by users and programmatically. They are registered through the `CommandRegistry` and can be triggered via menus,
-keybindings, or other UI elements such as toolbar items.
-
-Commands are contributed via `CommandContribution`, see for example: packages/ai-chat-ui/src/browser/chat-view-widget-toolbar-contribution.tsx
-
-#### Toolbars
-
-Toolbars in Theia are UI components that provide quick access to commonly used commands. They can be added to various parts of the workbench including the main toolbar,
- and custom widget toolbars.
-
-Toolbars are typically contributed through:
-- `TabBarToolbarContribution`: For adding toolbar items to tab bars
-- `ToolbarContribution`: For contributing to main application toolbars
-ToolbarContributions are located in separate files.
-Browse the following file for an example: packages/ai-chat-ui/src/browser/chat-view-widget-toolbar-contribution.tsx
-
 ### Coding Guidelines
 
 - Trailing white spaces and empty lines with white spaces are forbidden
